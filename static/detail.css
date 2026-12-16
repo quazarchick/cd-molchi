@@ -1,0 +1,99 @@
+.publication {
+  padding: 0 6vw 6vw;
+  overflow-wrap: anywhere;
+}
+.publication header,
+.publication header nav,
+.entry {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 40px);
+}
+.publication header {
+  justify-content: space-between;
+  margin: auto;
+  max-width: 1280px;
+  padding: 24px 0;
+  border-bottom: 1px solid #555b50;
+  flex-wrap: wrap;
+}
+.publication header nav,
+.crumbs {
+  font-size: clamp(13px, 3.8vw, 16px);
+}
+.publication main {
+  max-width: 860px;
+  margin: 6vh auto;
+}
+.publication h1,
+.publication h2 {
+  font-family: Unbounded, sans-serif;
+  font-size: clamp(27px, 5vw, 62px);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 28px 0;
+}
+.publication h2 {
+  font-size: clamp(20px, 3vw, 36px);
+}
+.publication .art,
+.publication article img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  margin: 26px auto;
+  object-fit: contain;
+}
+.publication figure {
+  margin: 0;
+}
+.publication p,
+.publication li {
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.65;
+  margin: 1em 0;
+}
+.publication a:not(.btn):hover,
+.publication p a,
+.publication footer a,
+.publication article a {
+  color: var(--acid);
+}
+.publication .btn {
+  margin: 12px 0;
+}
+.publication footer {
+  margin: 64px 0;
+  padding-top: 24px;
+  border-top: 1px solid #555b50;
+}
+.entry {
+  border-bottom: 1px solid #555b50;
+  padding: 18px 0;
+}
+.entry img {
+  object-fit: cover;
+}
+.entry span {
+  flex: 1;
+  min-width: 0;
+  font:
+    700 clamp(15px, 2.4vw, 25px)/1.4 Unbounded,
+    sans-serif;
+}
+.entry small,
+.publication figcaption,
+.publication time,
+.crumbs {
+  display: block;
+  color: #b4b9aa;
+  font:
+    15px/1.6 Manrope,
+    sans-serif;
+}
+.publication blockquote {
+  margin: 24px 0;
+  border-left: 3px solid var(--acid);
+  padding-left: 20px;
+}
