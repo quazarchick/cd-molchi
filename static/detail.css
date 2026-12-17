@@ -1,3 +1,7 @@
+.publication .lineup li {
+  border-color: #555b50;
+  padding: 14px 0;
+}
 .publication {
   padding: 0 6vw 6vw;
   overflow-wrap: anywhere;

@@ -108,6 +108,83 @@ const reader=document.getElementById('reader'),readerBody=document.getElementByI
   return { article, el, photo };
 })();
 ;
+// Keep the audio node mounted while switching between full-page views.
+(() => {
+  const home = document.getElementById("home");
+  const profile = document.getElementById("profile");
+  const offline = !!window.molchiSnapshot;
+  const links = [...home.querySelectorAll(".lineup a[data-profile]")];
+  const key = (url) => offline ? url.hash : url.pathname;
+  const profiles = new Map(links.map((a) => [key(a), a]));
+  const root = new URL(offline ? location.href : "../../", links[0].href);
+  root.hash = "";
+  const homeTitle = profile.dataset.homeTitle || document.title;
+  const canonical = document.querySelector('link[rel="canonical"]');
+  const nav = [...document.querySelectorAll("#top a[href*='#']")];
+
+  function show(link, focus) {
+    home.hidden = !!link;
+    profile.hidden = !link;
+    const heading = home.querySelector(".hero-copy > :is(h1,h2)");
+    const tag = link ? "h2" : "h1";
+    if (heading.localName !== tag) {
+      const replacement = document.createElement(tag);
+      replacement.setAttribute("aria-label", heading.getAttribute("aria-label"));
+      replacement.append(...heading.childNodes);
+      heading.replaceWith(replacement);
+    }
+    if (link) {
+      const source = document.getElementById(link.dataset.profile);
+      const content = source.content.cloneNode(true);
+      const title = document.createElement("h1");
+      title.textContent = link.textContent;
+      content.querySelector("h2").replaceWith(title);
+      profile.replaceChildren(content);
+    } else {
+      profile.replaceChildren();
+    }
+    document.title = link ? link.textContent + " | CD Molchi" : homeTitle;
+    if (canonical) canonical.href = link ? link.href : root.href;
+    for (const a of nav) a.href = link ? root.href + a.hash : a.hash;
+    window.dispatchEvent(new Event("profilechange"));
+    if (link && focus) {
+      profile.focus({preventScroll: true});
+      window.scrollTo({top: 0, behavior: "instant"});
+    }
+  }
+
+  function restore() {
+    const link = profiles.get(key(location));
+    if (link) show(link, true);
+    else if (!profile.hidden) {
+      show(null, false);
+      const target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({behavior: "instant"});
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey ||
+        e.shiftKey || e.button !== 0) return;
+    if (a.hasAttribute("data-profile")) {
+      e.preventDefault();
+      history.pushState({bio: true}, "", a.href);
+      show(profiles.get(key(a)), true);
+    } else if (!profile.hidden && (a.hasAttribute("data-return") || nav.includes(a))) {
+      e.preventDefault();
+      const hash = a.hash;
+      history.pushState(null, "", root.href + hash);
+      show(null, false);
+      const target = document.getElementById(hash.slice(1));
+      target?.querySelector("a")?.focus({preventScroll: true});
+      target?.scrollIntoView({behavior: "instant"});
+    }
+  });
+  window.addEventListener("popstate", restore);
+  if (profiles.has(key(location))) show(profiles.get(key(location)), false);
+})();
+;
 (() => {
   const { el, photo, article } = window.MolchiReader;
   const $ = (s) => document.querySelector(s);
@@ -147,7 +224,8 @@ const reader=document.getElementById('reader'),readerBody=document.getElementByI
     });
     window.addEventListener("popstate", () => {
       if (history.state?.molchi) {
-        if (contents.has(location.pathname)) present(location.pathname, false);
+        if (contents.has(location.pathname))
+          present(location.pathname, false);
         else location.reload();
       } else if (reader.open && modalPath) {
         modalPath = "";
@@ -158,7 +236,7 @@ const reader=document.getElementById('reader'),readerBody=document.getElementByI
   let shown = 3,
     last = "";
   function stories(rows) {
-    $("#life").hidden = $('[href="#life"]').hidden = !rows.length;
+    $("#life").hidden = $('.nav [href$="#life"]').hidden = !rows.length;
     const list = $(".stories");
     list.replaceChildren();
     rows.slice(0, shown).forEach((d, i) => {
