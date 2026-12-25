@@ -307,4 +307,176 @@ h1,h2,h3,.display,.about-heading,.date,.event-tabs button{font-family:Unbounded,
 .cd-device[data-skin="bagbier"] .cd-controls button[data-cd="play"]{background:linear-gradient(#ed4534,#8a0f12);color:#fff5d4}
 .cd-device[data-skin="bagbier"] .volume-level,.cd-device[data-skin="bagbier"] .skin-cycle::after{background:#081932;border-radius:4px;padding:3px;color:#ffe4a8}
 
+/* Sergeich Almera Style — the portraits and Almera stay still while the disc spins. */
+.cd-device[data-skin="andrey"]{
+ background:linear-gradient(112deg,#fff3,transparent 23% 68%,#ffb4a81f 80%,transparent 93%),
+ radial-gradient(ellipse at 50% 33%,#37040c 22%,#93091c 46%,#e12233 61%,#a1061c 71%,#42030e 87%);
+ border-color:#cdd3da;
+ box-shadow:inset 0 0 0 2px #383943,inset 0 0 0 4px #f4f4f7,inset 0 6px 12px #fff8,inset 0 -12px 16px #250007,0 6px 0 -1px #272932,0 9px 0 -2px #adb2bc,0 13px 0 -4px #470610,0 27px 38px #000b
+}
+.cd-device[data-skin="andrey"] .cd-hinge{background:linear-gradient(#fff,#8d959e 42%,#35363e 55%,#c7c7cb)}
+.cd-device[data-skin="andrey"] .cd-lid{background:#17131a;box-shadow:0 0 0 2px #dddfe5,0 0 0 5px #19151b,0 3px 9px #000b}
+.cd-device[data-skin="andrey"] .mishin-print{
+ position:absolute;inset:1%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1;
+ background:url('/cd-molchi/static/site/almera.webp') center 54%/20.5% auto no-repeat;filter:drop-shadow(0 2px 2px #19000499)
+}
+
+.cd-device[data-skin="andrey"] .mishin-print::before,
+.cd-device[data-skin="andrey"] .mishin-print::after{
+ content:"";position:absolute;top:-5%;width:73%;aspect-ratio:1928/2560;
+ background:url('/cd-molchi/static/site/skin-andrey.webp') center/cover;
+ clip-path:polygon(55.65% 42.77%,56.28% 42.46%,58.40% 42.58%,57.31% 39.84%,57.16% 38.20%,57.83% 36.13%,59.75% 33.95%,62.09% 32.34%,64.52% 31.37%,67.58% 30.16%,70.02% 29.41%,73.03% 29.10%,76.92% 29.49%,79.93% 30.66%,82.83% 32.30%,85.48% 34.92%,87.14% 38.16%,87.29% 41.02%,77.85% 56.99%,75.88% 61.25%,73.65% 68.48%,70.33% 74.34%,65.15% 77.34%,59.65% 78.87%,54.20% 78.75%,48.55% 77.34%,43% 76%,44% 69%,45% 65%,46% 61%,47.3% 58.2%,48.91% 56.68%,51.61% 56.80%,53.53% 56.09%,56.28% 55.00%,58.40% 54.26%,57.94% 52.73%,57.99% 49.69%,58.40% 47.54%,57.37% 47.07%,56.28% 46.05%,55.71% 44.77%);
+ mask-image:linear-gradient(black 62%,transparent 77%),linear-gradient(90deg,transparent 44%,black 49%);mask-composite:intersect
+}
+.cd-device[data-skin="andrey"] .mishin-print::before{right:-30%;transform:scaleX(-1)}
+.cd-device[data-skin="andrey"] .mishin-print::after{left:-30%;transform:none}
+.cd-device[data-skin="andrey"] .cd-lcd{
+ color:#ffb4a9;background:linear-gradient(#390208,#170307);text-shadow:0 0 4px #ff2936;
+ border-color:#18161c;box-shadow:inset 0 1px 5px #000,0 0 0 2px #ccd0d5,0 0 0 4px #292125,0 4px 8px #0009
+}
+.cd-device[data-skin="andrey"] .cd-progress{accent-color:#ff4850}
+.cd-device[data-skin="andrey"] :is(.cd-bottom,.cd-controls){z-index:2}
+.cd-device[data-skin="andrey"] :is(.cd-bottom,.cd-controls) button{
+ color:#ff8078;background:linear-gradient(#393940,#121216 55%,#09090b);border-color:#c9cdd5;
+ box-shadow:inset 0 1px 2px #fff5,0 0 0 2px #2c0911,0 3px 5px #000b
+}
+.cd-device[data-skin="andrey"] .cd-controls button[data-cd="play"]{color:#fff1e9;box-shadow:inset 0 0 8px #ff242f,0 0 0 2px #53000c,0 0 9px #ff4343}
+.cd-device[data-skin="andrey"] :is(.volume-level,.skin-cycle::after){color:#fff;text-shadow:0 1px 2px #000}
+@media(max-width:700px){
+ .cd-device[data-skin="andrey"] .mishin-print{background-position:center 44%;background-size:19% auto}
+}
+@media(min-width:701px) and (max-width:980px){
+ .cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-controls button{width:31px;height:31px}
+ .cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-controls{top:77.5%;width:67%;gap:3px}
+ .cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-lcd{padding:2px 6px}
+ .cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-bottom{top:86.5%;gap:4px;left:54%}
+}
+@media(max-width:360px){.cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-bottom{top:85.5%;left:54%}
+ .cd-device:is([data-skin="andrey"],[data-skin="kolando"],[data-skin="duo"],[data-skin="vanya"]) .cd-controls button{width:32px;height:32px}}
+
+/* Kolando childhood */
+.cd-device[data-skin="kolando"]{
+ background:radial-gradient(ellipse at 50% 40%,#49130355,transparent 58%),#090909 url('/cd-molchi/static/site/kolando-fire.webp') center/100% 100% no-repeat;
+ border-color:#59514c;box-shadow:inset 0 0 0 2px #151211,inset 0 0 0 3px #d49864,inset 0 0 15px 4px #000,0 6px 0 -2px #211e1d,0 9px 0 -3px #696058,0 24px 35px #000c
+}
+.cd-device[data-skin="kolando"] .cd-lid{background:#130d08;box-shadow:0 0 0 2px #914317,0 0 0 5px #171413,0 0 14px #ff500053}
+.cd-device[data-skin="kolando"] .mishin-print{
+ position:absolute;inset:1%;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1;
+ background:url('/cd-molchi/static/site/kolando-bike.webp') center 49.5%/19% auto no-repeat;filter:drop-shadow(0 2px 3px #000)
+}
+.cd-device[data-skin="kolando"] .mishin-print::before,
+.cd-device[data-skin="kolando"] .mishin-print::after{
+ content:"";position:absolute;top:15.5%;width:43%;aspect-ratio:961/1280;
+ background:url('/cd-molchi/static/site/kolando-child.webp') center/cover;
+ clip-path:polygon(0 56%,12% 50%,19% 48%,23% 45.5%,20% 40%,18% 40%,14.8% 32%,13% 22%,14% 17%,18% 11%,23% 8%,30% 5%,36% 3.5%,42% 4.5%,49% 5.7%,55% 8.5%,60% 12%,63% 16%,63% 27%,60.5% 37.5%,58.5% 38.5%,56% 45%,62% 48.5%,67% 49.6%,85% 56%,86% 85%,0 85%);
+ mask-image:linear-gradient(black 54%,transparent 84%),linear-gradient(90deg,transparent,black 9% 62%,transparent 83%);mask-composite:intersect;
+ filter:contrast(1.13) saturate(.9)
+}
+.cd-device[data-skin="kolando"] .mishin-print::before{left:4%;right:auto}
+.cd-device[data-skin="kolando"] .mishin-print::after{right:4%;left:auto;transform:scaleX(-1)}
+.cd-device[data-skin="kolando"] .cd-lcd{
+ background:linear-gradient(#ffb143,#ff7c15);color:#251207;border-color:#201c18;
+ box-shadow:inset 0 2px 6px #7f2500,0 0 0 2px #948575,0 0 0 4px #0e0b0a,0 4px 10px #000e
+}
+.cd-device[data-skin="kolando"] .cd-progress{accent-color:#452516}
+.cd-device[data-skin="kolando"] :is(.cd-bottom,.cd-controls){z-index:2}
+.cd-device[data-skin="kolando"] :is(.cd-bottom,.cd-controls) button{
+ color:#1b1210;border-color:#302823;background:linear-gradient(145deg,#fff1d9,#aaa39a 39%,#70675d 54%,#d1c6b7 85%,#615b55);
+ box-shadow:inset 0 1px 2px #fff9,0 0 0 2px #15100c,0 2px 6px #ff5a0e99
+}
+.cd-device[data-skin="kolando"] .cd-controls button[data-cd="play"]{background:linear-gradient(#ffc249,#ed4604);box-shadow:inset 0 1px 2px #ffe4a3,0 0 0 2px #1a110e,0 0 11px #ff5a00}
+.cd-device[data-skin="kolando"] :is(.volume-level,.skin-cycle::after){color:#ffe7c0;text-shadow:0 1px 3px #000;background:#100b08;border-radius:4px;padding:2px}
+@media(max-width:700px){
+ .cd-device[data-skin="kolando"] .mishin-print{background-position:center 40%;background-size:18% auto}
+ .cd-device[data-skin="kolando"] .mishin-print::before,.cd-device[data-skin="kolando"] .mishin-print::after{top:15%;width:41%}
+}
+
+/* VoOne and Kolyvan forever — both portraits use the same print at different scales. */
+.cd-device[data-skin="duo"]{
+ background:linear-gradient(180deg,#efc99933,transparent 47%,#301d0c55 70%,#1a120bbb),#574734 url('/cd-molchi/static/site/duo-field.webp') center/cover;
+ border-color:#776348;box-shadow:inset 0 0 0 2px #f4d7a5,inset 0 0 0 4px #392d23,inset 0 -7px 16px #281707,0 6px 0 -1px #2c231e,0 10px 0 -3px #9c8058,0 26px 36px #000b
+}
+.cd-device[data-skin="duo"] .cd-hinge{background:linear-gradient(#f5d6a5,#7b6550 46%,#332b22)}
+.cd-device[data-skin="duo"] .cd-lid{background:#292822;box-shadow:0 0 0 2px #caa976,0 0 0 5px #312920,0 3px 8px #170e0a99}
+.cd-device[data-skin="duo"] .cd-lid:after{background:linear-gradient(125deg,#ffd59442,transparent 56%,#2b1d1155)}
+.cd-device[data-skin="duo"] .mishin-print{
+ position:absolute;inset:1%;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:1;
+ filter:drop-shadow(0 2px 3px #1a110de0)
+}
+.duo-guitars{display:none}
+.cd-device[data-skin="duo"] .duo-guitars{
+ display:block;position:absolute;z-index:1;bottom:41.5%;left:50%;transform:translateX(-50%);width:27%;aspect-ratio:3/2;
+ background:url('/cd-molchi/static/site/duo-guitars.webp') center/contain no-repeat;filter:drop-shadow(0 1px 2px #1d1009)
+}
+.cd-device[data-skin="duo"] .mishin-print::before,
+.cd-device[data-skin="duo"] .mishin-print::after{
+ content:"";position:absolute;aspect-ratio:1280/964;transform:none;
+ background:url('/cd-molchi/static/site/duo-photo.webp') center/cover
+}
+.cd-device[data-skin="duo"] .mishin-print::before{
+ top:-5%;left:-18%;right:auto;width:134%;clip-path:polygon(6.56% 76.04%,6.72% 68.46%,8.91% 62.55%,12.58% 53.01%,13.44% 51.24%,16.95% 49.07%,17.42% 46.78%,19.61% 44.19%,22.11% 42.95%,24.53% 42.32%,22.97% 39.11%,22.19% 33.51%,23.44% 30.71%,25.94% 27.28%,27.27% 26.35%,30.00% 26.76%,32.73% 28.11%,34.61% 31.12%,35.86% 34.96%,36.02% 39.11%,35.31% 40.98%,34.53% 43.88%,33.59% 45.44%,35.08% 46.37%,37.42% 48.96%,37.73% 51.97%,40.39% 54.67%,41.64% 58.71%,43.28% 69.92%,42.19% 87.76%,9.38% 88.07%);
+ mask-image:linear-gradient(black 61%,transparent 84%)
+}
+.cd-device[data-skin="duo"] .mishin-print::after{
+ top:0;left:-11%;width:115%;clip-path:polygon(55.39% 88.38%,55.55% 79.36%,58.59% 70.64%,59.77% 65.66%,62.27% 58.09%,63.83% 54.05%,65.78% 51.76%,68.91% 50.52%,71.17% 49.90%,71.95% 48.34%,71.64% 46.47%,71.41% 44.40%,71.41% 42.84%,71.80% 39.73%,71.41% 37.86%,72.03% 34.13%,73.05% 30.08%,74.38% 27.70%,76.41% 25.62%,79.06% 24.38%,82.73% 24.27%,85.16% 25.93%,87.42% 28.01%,88.75% 32.26%,88.59% 37.66%,86.72% 42.63%,88.75% 44.71%,90.78% 47.51%,92.34% 51.97%,92.11% 55.39%,93.52% 57.16%,93.75% 59.34%,94.69% 60.58%,96.25% 88.17%);
+ mask-image:linear-gradient(black 70%,transparent 88%)
+}
+.cd-device[data-skin="duo"] .cd-lcd{
+ color:#331d09;background:linear-gradient(#ffce74,#e9a23c);border-color:#282219;
+ box-shadow:inset 0 2px 5px #8e501c,0 0 0 2px #b29970,0 0 0 4px #34291e,0 4px 8px #0009
+}
+.cd-device[data-skin="duo"] .cd-progress{accent-color:#5b3214}
+.cd-device[data-skin="duo"] :is(.cd-bottom,.cd-controls){z-index:2}
+.cd-device[data-skin="duo"] :is(.cd-bottom,.cd-controls) button{
+ color:#ffe3af;background:linear-gradient(145deg,#665e51,#302c28 53%,#161615);
+ border-color:#b39d77;box-shadow:inset 0 1px 2px #fff5,0 0 0 2px #211b15,0 3px 5px #000c
+}
+.cd-device[data-skin="duo"] .cd-controls button[data-cd="play"]{background:linear-gradient(#ffe1a0,#c8792e);color:#28180e}
+.cd-device[data-skin="duo"] :is(.volume-level,.skin-cycle::after){background:#211b16e6;color:#ffdfa8;padding:2px;border-radius:3px}
+@media(max-width:700px){
+ .cd-device[data-skin="duo"] .duo-guitars{bottom:49.5%;width:25%}
+}
+
+/* Vanya 133 */
+.ice-ring,.steam-badge{display:none}
+.cd-device[data-skin="vanya"]{
+ background:linear-gradient(#05070a52,#06080b22 59%,#06090dc9),#080a0c url('/cd-molchi/static/site/vanya-forest.webp') center/cover;
+ border-color:#494e54;box-shadow:inset 0 0 0 2px #e4e6ea,inset 0 0 0 6px #08090c,inset 0 0 18px 9px #000b,0 6px 0 -1px #16181a,0 10px 0 -3px #727880,0 26px 36px #000c
+}
+.cd-device[data-skin="vanya"] .cd-hinge{background:linear-gradient(#d5d9de,#44484d 50%,#0b0d0f)}
+.cd-device[data-skin="vanya"] .cd-lid{background:#0b0c0f;box-shadow:0 0 0 2px #9fa4ac,0 0 0 5px #090a0d;filter:grayscale(1) contrast(1.16)}
+.cd-device[data-skin="vanya"] .mishin-print{
+ position:absolute;inset:1%;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:1
+}
+.cd-device[data-skin="vanya"] .ice-ring{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.cd-device[data-skin="vanya"] .steam-badge{
+ display:block;position:absolute;bottom:41%;width:14%;left:50%;transform:translateX(-50%);z-index:1;filter:drop-shadow(0 2px 3px #000)
+}
+.cd-device[data-skin="vanya"] .mishin-print::before,
+.cd-device[data-skin="vanya"] .mishin-print::after{
+ content:"";position:absolute;top:12.5%;width:35%;aspect-ratio:720/1280;
+ background:url('/cd-molchi/static/site/vanya-133.webp') center/cover;
+ clip-path:polygon(24.44% 36.33%,25.28% 31.17%,26.11% 28.52%,29.17% 23.98%,32.22% 21.33%,36.39% 18.44%,42.64% 16.25%,49.72% 13.83%,55.97% 13.12%,63.19% 13.83%,68.61% 15.47%,76.39% 17.11%,80.69% 20.08%,85.28% 23.75%,88.75% 29.30%,90.56% 35.47%,90.97% 39.06%,92.22% 39.69%,93.19% 42.27%,92.22% 48.91%,90.56% 51.80%,88.19% 52.89%,86.94% 52.58%,84.86% 59.38%,83.61% 63.59%,80.83% 67.50%,76.67% 71.41%,69.86% 73.67%,61.81% 75.31%,53.47% 76.17%,45.00% 75.78%,38.19% 74.14%,32.92% 70.70%,29.44% 66.80%,28.06% 62.97%,26.94% 56.88%,26.53% 48.83%,26.53% 40.47%);
+ filter:grayscale(1) contrast(1.32) brightness(1.13) drop-shadow(0 2px 4px #000);
+ mask-image:linear-gradient(black 63%,transparent 77%)
+}
+.cd-device[data-skin="vanya"] .mishin-print::before{left:1%;right:auto}
+.cd-device[data-skin="vanya"] .mishin-print::after{right:1%;left:auto;transform:scaleX(-1)}
+.cd-device[data-skin="vanya"] .cd-lcd{
+ color:#e4efff;background:linear-gradient(#21262f,#070a0e);text-shadow:0 0 4px #a5ceff9e;border-color:#090b0e;
+ box-shadow:inset 0 1px 5px #000,0 0 0 1px #dce5ef,0 0 0 4px #13171d,0 0 12px #cbdfff77
+}
+.cd-device[data-skin="vanya"] .cd-progress{accent-color:#e4f0ff;color-scheme:dark}
+.cd-device[data-skin="vanya"] :is(.cd-bottom,.cd-controls){z-index:3}
+.cd-device[data-skin="vanya"] :is(.cd-bottom,.cd-controls) button{
+ color:#edf5ff;background:linear-gradient(150deg,#525861,#191c21 44%,#060709);
+ border-color:#bbc4cf;box-shadow:inset 0 1px 2px #fff5,0 0 0 2px #08090c,0 3px 6px #000c
+}
+.cd-device[data-skin="vanya"] .cd-controls button[data-cd="play"]{background:linear-gradient(#fff,#96a6b8);color:#0a0c10;box-shadow:0 0 0 2px #0a0d10,0 0 12px #c1e0ffab}
+.cd-device[data-skin="vanya"] :is(.volume-level,.skin-cycle::after){background:#060809e6;color:#edf6ff;padding:2px;border-radius:3px}
+@media(max-width:700px){
+ .cd-device[data-skin="vanya"] .steam-badge{bottom:49%;width:13%}
+ .cd-device[data-skin="vanya"] .mishin-print::before,.cd-device[data-skin="vanya"] .mishin-print::after{top:12%;width:32%}
+}
+
 picture{display:contents}
